@@ -1,0 +1,47 @@
+
+{% extends "Plantilla_base.html" %}
+
+{% block titulo %}Iniciar Sesión{% endblock %}
+{% block header %}Iniciar Sesión{% endblock %}
+
+
+{% block contenido %}
+
+{% with mensajes = get_flashed_messages(with_categories=true)%}
+{%if mensajes %}
+{% for categoria, mensaje in mensajes %}
+<div class="alert alert-{{ 'danger' if categoria == 'error' else categoria}} alert-dismissible fade show" role="alert">  
+    {{ mensaje }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+
+    
+        <h1 class="text-center my-4 text-dark">Iniciar Sesión</h1>
+
+        <form class="mx-auto" method="POST" action="{{ url_for('login') }}">
+            <div class="mb-3">
+                <input type="text" class="form-control" name="email" placeholder="Usuario">
+            </div>
+
+            <div class="mb-3">
+                <input type="password" class="form-control" name="password" placeholder="Contraseña">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mb-3">
+                Iniciar Sesión
+            </button>
+
+            <div class="text-center">
+                <a href="/registro">¿No tienes cuenta?</a>
+            </div>
+        </form>
+
+        </div>
+        </form>
+        </div>
+        </div>
+{% endblock %}
